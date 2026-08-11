@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, Menu, RefreshCcw, Search } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { FinanceSidebar, FINANCE_GROUPS, VIEW_LABELS } from "./FinanceSidebar";
+import { cn } from "@/lib/utils";
+import { FinanceSidebar, FINANCE_GROUPS, VIEW_LABELS, useSidebarState } from "./FinanceSidebar";
 import { FinanceNotifications } from "./FinanceNotifications";
 import type { FinanceView } from "@/lib/finance/views";
+
 
 import OverviewSections from "./sections/OverviewSections";
 import WalletSections from "./sections/WalletSections";
