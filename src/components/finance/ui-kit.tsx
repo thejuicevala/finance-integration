@@ -163,16 +163,17 @@ export function PanelCard({
   className?: string;
 }) {
   return (
-    <Card className={cn("border-border/60 bg-card/80", className)}>
+    <div className={cn("bento-card !p-0", className)}>
       {title ? (
-        <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 pb-3">
-          <CardTitle className="text-base font-semibold text-foreground">{title}</CardTitle>
+        <div className="flex flex-row items-center justify-between gap-3 px-5 pb-3 pt-5">
+          <h3 className="text-base font-semibold text-foreground">{title}</h3>
           {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
-        </CardHeader>
+        </div>
       ) : null}
-      <CardContent className={cn(title ? "pt-0" : "pt-6")}>{children}</CardContent>
-    </Card>
+      <div className={cn("px-5 pb-5", title ? "pt-0" : "pt-5")}>{children}</div>
+    </div>
   );
+
 }
 
 export function QueryState({
