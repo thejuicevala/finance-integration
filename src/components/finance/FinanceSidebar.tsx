@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
   ArrowDownCircle,
-  ArrowUpCircle,
   BadgePercent,
   BarChart3,
   Bot,
@@ -13,20 +12,50 @@ import {
   LayoutDashboard,
   Landmark,
   type LucideIcon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Receipt,
   RefreshCcw,
   Scale,
+  Search,
   ShieldCheck,
   Wallet,
+  X,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import type { FinanceView } from "@/lib/finance/views";
 
+const COLLAPSE_KEY = "sv:finance-sidebar:collapsed";
+
+export function useSidebarState() {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const toggleCollapsed = () =>
+    setCollapsed((v) => {
+      const next = !v;
+      try {
+        localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+
+  return { collapsed, toggleCollapsed };
+}
+
 type Item = { id: FinanceView; label: string };
 type Group = { id: string; label: string; icon: LucideIcon; items: Item[] };
+
 
 export const FINANCE_GROUPS: Group[] = [
   {
