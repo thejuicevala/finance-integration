@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { AlertCircle, Inbox, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -23,21 +23,30 @@ export function SectionShell({
 }) {
   return (
     <section className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          {Icon ? (
-            <span className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <Icon className="h-5 w-5" />
-            </span>
-          ) : null}
-          <div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+      {/* Premium hero banner — one per screen */}
+      <header className="hero-surface relative overflow-hidden p-5 sm:p-7 lg:p-8">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-accent-pink/40 blur-3xl" />
+
+        <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
+          <div className="min-w-0">
+            {Icon ? (
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium backdrop-blur">
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{title}</span>
+              </div>
+            ) : null}
+            <h2 className="mt-3 truncate text-2xl font-semibold tracking-tight sm:text-3xl lg:text-[32px]">
+              {title}
+            </h2>
             {description ? (
-              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>
+              <p className="mt-1.5 max-w-2xl text-sm text-primary-foreground/80 sm:text-[15px]">
+                {description}
+              </p>
             ) : null}
           </div>
+          {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
-        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
       </header>
       {children}
     </section>
@@ -62,40 +71,33 @@ export function StatCard({
   loading?: boolean;
 }) {
   const toneClass = {
-    default: "text-primary bg-primary/15",
-    success: "text-success bg-success/15",
-    warning: "text-warning bg-warning/15",
-    danger: "text-destructive bg-destructive/15",
-    info: "text-info bg-info/15",
+    default: "text-primary-glow",
+    success: "text-accent-emerald",
+    warning: "text-accent-amber",
+    danger: "text-destructive",
+    info: "text-primary-glow",
   }[tone];
 
   return (
-    <Card className="border-border/60 bg-card/80">
-      <CardContent className="flex items-start justify-between gap-4 p-5">
-        <div className="min-w-0 space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-          {loading ? (
-            <Skeleton className="h-7 w-28" />
-          ) : (
-            <p className="break-words font-display text-xl font-semibold leading-tight text-foreground">
-              {value}
-            </p>
-          )}
-          {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
-        </div>
-        {Icon ? (
-          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", toneClass)}>
-            <Icon className="h-5 w-5" />
-          </span>
-        ) : null}
-      </CardContent>
-    </Card>
+    <div className="bento-card hover-lift !p-4">
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
+        {Icon ? <Icon className={cn("h-4 w-4 shrink-0", toneClass)} /> : null}
+      </div>
+      {loading ? (
+        <Skeleton className="mt-2 h-7 w-28" />
+      ) : (
+        <p className="mt-1 break-words text-xl font-bold leading-tight text-foreground">{value}</p>
+      )}
+      {hint ? <p className="mt-2 text-[11px] text-muted-foreground">{hint}</p> : null}
+    </div>
   );
 }
 
 export function StatGrid({ children }: { children: ReactNode }) {
-  return <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{children}</div>;
+  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>;
 }
+
 
 /* -------------------------------- status ---------------------------------- */
 
@@ -161,16 +163,17 @@ export function PanelCard({
   className?: string;
 }) {
   return (
-    <Card className={cn("border-border/60 bg-card/80", className)}>
+    <div className={cn("bento-card !p-0", className)}>
       {title ? (
-        <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 pb-3">
-          <CardTitle className="text-base font-semibold text-foreground">{title}</CardTitle>
+        <div className="flex flex-row items-center justify-between gap-3 px-5 pb-3 pt-5">
+          <h3 className="text-base font-semibold text-foreground">{title}</h3>
           {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
-        </CardHeader>
+        </div>
       ) : null}
-      <CardContent className={cn(title ? "pt-0" : "pt-6")}>{children}</CardContent>
-    </Card>
+      <div className={cn("px-5 pb-5", title ? "pt-0" : "pt-5")}>{children}</div>
+    </div>
   );
+
 }
 
 export function QueryState({
