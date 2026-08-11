@@ -249,12 +249,19 @@ export const VIEW_LABELS: Record<string, { group: string; label: string }> = Obj
 export function FinanceSidebar({
   activeView,
   onSelect,
+  collapsed = false,
+  onToggleCollapsed,
+  onCloseMobile,
 }: {
   activeView: FinanceView;
   onSelect: (view: FinanceView) => void;
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
+  onCloseMobile?: () => void;
 }) {
   const activeGroup = FINANCE_GROUPS.find((g) => g.items.some((i) => i.id === activeView))?.id;
   const [open, setOpen] = useState<string[]>(activeGroup ? [activeGroup] : ["overview"]);
+  const [query, setQuery] = useState("");
 
   // Keep the group containing the active view expanded, even when the view
   // changes programmatically (e.g. from the header search).
@@ -265,74 +272,178 @@ export function FinanceSidebar({
   const toggle = (id: string) =>
     setOpen((prev) => (prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]));
 
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return null;
+    return FINANCE_GROUPS.map((g) => ({
+      ...g,
+      items: g.items.filter(
+        (i) => i.label.toLowerCase().includes(q) || g.label.toLowerCase().includes(q),
+      ),
+    })).filter((g) => g.items.length > 0);
+  }, [query]);
+
+  const ItemLink = ({ item }: { item: Item }) => {
+    const active = activeView === item.id;
+    return (
+      <button
+        type="button"
+        title={item.label}
+        onClick={() => onSelect(item.id)}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "group/item relative flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors duration-150",
+          collapsed && "justify-center px-0",
+          active
+            ? "bg-primary/18 font-medium text-foreground"
+            : "text-muted-foreground hover:bg-accent/40 hover:text-foreground",
+        )}
+      >
+        {active && (
+          <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-primary" aria-hidden="true" />
+        )}
+        {!collapsed && <span className="truncate">{item.label}</span>}
+        {collapsed && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
+      </button>
+    );
+  };
 
   return (
-    <ScrollArea className="h-full">
-      <nav className="space-y-1 p-3" aria-label="Finance modules">
-
-        <div className="mb-4 flex items-center gap-3 px-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary">
-            <ArrowUpCircle className="h-5 w-5" />
+    <div className="flex h-full flex-col">
+      <div
+        className={cn(
+          "flex h-16 shrink-0 items-center gap-2 border-b border-border px-3",
+          collapsed && "justify-center px-0",
+        )}
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow font-bold text-primary-foreground">
+            SV
           </span>
-          <div className="leading-tight">
-            <p className="font-display text-sm font-semibold text-foreground">Finance Manager</p>
-            <p className="text-[11px] text-muted-foreground">Software Vala</p>
+          {!collapsed && (
+            <span className="truncate text-sm font-semibold tracking-tight">Software Vala</span>
+          )}
+        </div>
+        {!collapsed && onToggleCollapsed && (
+          <button
+            onClick={onToggleCollapsed}
+            className="ml-auto hidden h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground lg:grid"
+            aria-label="Collapse sidebar"
+          >
+            <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+        {onCloseMobile && (
+          <button
+            onClick={onCloseMobile}
+            className="ml-auto grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground lg:hidden"
+            aria-label="Close menu"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {collapsed && onToggleCollapsed && (
+        <button
+          onClick={onToggleCollapsed}
+          className="mx-auto mt-3 hidden h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground hover:text-foreground lg:grid"
+          aria-label="Expand sidebar"
+        >
+          <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
+
+      {!collapsed && (
+        <div className="shrink-0 px-3 pt-3">
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5">
+            <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Find a module…"
+              aria-label="Find a finance module"
+              className="w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+            />
           </div>
         </div>
+      )}
 
-        {FINANCE_GROUPS.map((group) => {
-          const isOpen = open.includes(group.id);
+      <nav className="flex-1 space-y-3 overflow-y-auto px-2 py-3" aria-label="Finance modules">
+        {(filtered ?? FINANCE_GROUPS).map((group) => {
+          const isOpen = filtered ? true : open.includes(group.id);
           const GroupIcon = group.icon;
           const hasActive = group.items.some((i) => i.id === activeView);
+
+          if (collapsed) {
+            return (
+              <div key={group.id} className="space-y-0.5 border-t border-border/60 pt-2">
+                <div
+                  title={group.label}
+                  className={cn(
+                    "grid h-8 place-items-center",
+                    hasActive ? "text-primary" : "text-muted-foreground",
+                  )}
+                >
+                  <GroupIcon className="h-4 w-4" aria-hidden="true" />
+                </div>
+                {group.items.map((item) => (
+                  <ItemLink key={item.id} item={item} />
+                ))}
+              </div>
+            );
+          }
+
           return (
             <div key={group.id}>
-              <Button
-                variant="ghost"
+              <button
+                type="button"
                 id={`finance-group-${group.id}`}
                 onClick={() => toggle(group.id)}
                 aria-expanded={isOpen}
                 aria-controls={`finance-group-panel-${group.id}`}
                 className={cn(
-                  "h-9 w-full justify-between px-2 text-[13px] font-medium",
-                  hasActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                  "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors",
+                  hasActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span className="flex items-center gap-2 truncate">
-                  <GroupIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="flex min-w-0 items-center gap-2">
+                  <GroupIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{group.label}</span>
                 </span>
-                <ChevronDown aria-hidden="true" className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")} />
-              </Button>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn("h-3.5 w-3.5 shrink-0 transition-transform duration-200", isOpen && "rotate-180")}
+                />
+              </button>
               {isOpen ? (
                 <ul
                   id={`finance-group-panel-${group.id}`}
                   aria-labelledby={`finance-group-${group.id}`}
-                  className="mt-0.5 space-y-0.5 border-l border-border/60 pl-3 ml-4"
+                  className="mt-0.5 space-y-0.5"
                 >
                   {group.items.map((item) => (
                     <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => onSelect(item.id)}
-                        aria-current={activeView === item.id ? "page" : undefined}
-                        className={cn(
-                          "block w-full rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors",
-                          activeView === item.id
-                            ? "bg-primary/15 font-medium text-primary"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                        )}
-                      >
-                        {item.label}
-                      </button>
+                      <ItemLink item={item} />
                     </li>
                   ))}
                 </ul>
               ) : null}
-
             </div>
           );
         })}
       </nav>
-    </ScrollArea>
+
+      <div className="shrink-0 border-t border-border px-3 py-3">
+        {collapsed ? (
+          <div className="grid place-items-center text-muted-foreground">
+            <Activity className="h-4 w-4" aria-hidden="true" />
+          </div>
+        ) : (
+          <p className="text-[11px] text-muted-foreground">Finance Manager · live data</p>
+        )}
+      </div>
+    </div>
   );
 }
+
