@@ -44,6 +44,16 @@ export function SectionShell({
                 {description}
               </p>
             ) : null}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium">
+                <Activity className="h-3 w-3" aria-hidden="true" />
+                Live finance data
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                Software Vala Finance Manager
+              </span>
+            </div>
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
