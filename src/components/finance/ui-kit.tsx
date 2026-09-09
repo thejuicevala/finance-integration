@@ -79,7 +79,7 @@ export function StatCard({
   }[tone];
 
   return (
-    <div className="bento-card hover-lift !p-4">
+    <div className="bento-card premium-halo hover-lift shimmer-sweep enter-soft !p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
         {Icon ? <Icon className={cn("h-4 w-4 shrink-0", toneClass)} /> : null}
