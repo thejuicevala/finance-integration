@@ -85,7 +85,7 @@ export function StatCard({
         {Icon ? <Icon className={cn("h-4 w-4 shrink-0", toneClass)} /> : null}
       </div>
       {loading ? (
-        <Skeleton className="mt-2 h-7 w-28" />
+        <Skeleton className="skeleton-shimmer mt-2 h-7 w-28" />
       ) : (
         <p className="mt-1 break-words text-xl font-bold leading-tight text-foreground">{value}</p>
       )}
