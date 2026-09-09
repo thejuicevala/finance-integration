@@ -356,7 +356,7 @@ export function FinanceSidebar({
 
       {!collapsed && (
         <div className="shrink-0 px-3 pt-3">
-          <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5">
+          <div className="focus-glow flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
             <input
               value={query}

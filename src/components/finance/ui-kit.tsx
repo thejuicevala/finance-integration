@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import { AlertCircle, Inbox, type LucideIcon } from "lucide-react";
+import { Activity, AlertCircle, Inbox, Sparkles, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 
@@ -44,6 +44,16 @@ export function SectionShell({
                 {description}
               </p>
             ) : null}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium">
+                <Activity className="h-3 w-3" aria-hidden="true" />
+                Live finance data
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                Software Vala Finance Manager
+              </span>
+            </div>
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
@@ -79,13 +89,13 @@ export function StatCard({
   }[tone];
 
   return (
-    <div className="bento-card hover-lift !p-4">
+    <div className="bento-card premium-halo hover-lift shimmer-sweep enter-soft !p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
         {Icon ? <Icon className={cn("h-4 w-4 shrink-0", toneClass)} /> : null}
       </div>
       {loading ? (
-        <Skeleton className="mt-2 h-7 w-28" />
+        <Skeleton className="skeleton-shimmer mt-2 h-7 w-28" />
       ) : (
         <p className="mt-1 break-words text-xl font-bold leading-tight text-foreground">{value}</p>
       )}
@@ -95,7 +105,7 @@ export function StatCard({
 }
 
 export function StatGrid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>;
+  return <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">{children}</div>;
 }
 
 
@@ -163,7 +173,7 @@ export function PanelCard({
   className?: string;
 }) {
   return (
-    <div className={cn("bento-card !p-0", className)}>
+    <div className={cn("bento-card premium-halo enter-soft !p-0", className)}>
       {title ? (
         <div className="flex flex-row items-center justify-between gap-3 px-5 pb-3 pt-5">
           <h3 className="text-base font-semibold text-foreground">{title}</h3>
@@ -195,7 +205,7 @@ export function QueryState({
     return (
       <div className="space-y-2">
         {Array.from({ length: rows }).map((_, i) => (
-          <Skeleton key={i} className="h-10 w-full" />
+          <Skeleton key={i} className="skeleton-shimmer h-10 w-full" />
         ))}
       </div>
     );
