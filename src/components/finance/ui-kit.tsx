@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import { AlertCircle, Inbox, type LucideIcon } from "lucide-react";
+import { Activity, AlertCircle, Inbox, Sparkles, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 
