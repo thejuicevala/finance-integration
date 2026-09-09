@@ -195,7 +195,7 @@ export function QueryState({
     return (
       <div className="space-y-2">
         {Array.from({ length: rows }).map((_, i) => (
-          <Skeleton key={i} className="h-10 w-full" />
+          <Skeleton key={i} className="skeleton-shimmer h-10 w-full" />
         ))}
       </div>
     );
