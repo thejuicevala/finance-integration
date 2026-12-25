@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           txn_count: number
           volume: number
         }
+        ComputedFields: never
         Insert: {
           activity_date: string
           hour_slot: number
@@ -50,6 +51,7 @@ export type Database = {
           tokens: number
           usage_date: string
         }
+        ComputedFields: never
         Insert: {
           billed_to: string
           cost: number
@@ -85,6 +87,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_stop_percent?: number
           budget?: number
@@ -117,6 +120,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -149,6 +153,7 @@ export type Database = {
           requested_by: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -179,7 +184,7 @@ export type Database = {
           actor: string
           actor_role: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity: string
           entity_ref: string | null
           id: string
@@ -187,12 +192,13 @@ export type Database = {
           severity: string
           user_agent: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor: string
           actor_role: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity: string
           entity_ref?: string | null
           id?: string
@@ -205,7 +211,7 @@ export type Database = {
           actor?: string
           actor_role?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity?: string
           entity_ref?: string | null
           id?: string
@@ -227,6 +233,7 @@ export type Database = {
           rate_percent: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           base_amount: number
           commission_amount: number
@@ -263,6 +270,7 @@ export type Database = {
           revenue: number
           txn_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expenses: number
@@ -299,6 +307,7 @@ export type Database = {
           status: string
           vendor: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -336,6 +345,7 @@ export type Database = {
           status: string
           txn_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_code: string
           amount: number
@@ -378,6 +388,7 @@ export type Database = {
           success_rate: number
           supported_currencies: string[]
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -422,13 +433,14 @@ export type Database = {
           id: string
           invoice_no: string
           issue_date: string
-          line_items: Json
+          line_items: NonNullable<Json>
           paid_at: string | null
           status: string
           subtotal: number
           tax_amount: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           auto_generated?: boolean
           client_name: string
@@ -440,7 +452,7 @@ export type Database = {
           id?: string
           invoice_no: string
           issue_date: string
-          line_items?: Json
+          line_items?: NonNullable<Json>
           paid_at?: string | null
           status: string
           subtotal: number
@@ -458,7 +470,7 @@ export type Database = {
           id?: string
           invoice_no?: string
           issue_date?: string
-          line_items?: Json
+          line_items?: NonNullable<Json>
           paid_at?: string | null
           status?: string
           subtotal?: number
@@ -481,6 +493,7 @@ export type Database = {
           reviewer_note: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_reference?: string | null
@@ -514,17 +527,18 @@ export type Database = {
           billing_cycle: string
           code: string
           created_at: string
-          features: Json
+          features: NonNullable<Json>
           id: string
           name: string
           price: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           billing_cycle: string
           code: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           name: string
           price: number
@@ -534,7 +548,7 @@ export type Database = {
           billing_cycle?: string
           code?: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           name?: string
           price?: number
@@ -556,6 +570,7 @@ export type Database = {
           reviewer_note: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           customer_name: string
@@ -598,6 +613,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           auto_renew?: boolean
@@ -647,6 +663,7 @@ export type Database = {
           tax_type: string
           taxable_amount: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           due_date: string
@@ -689,6 +706,7 @@ export type Database = {
           status: string
           txn_code: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -734,6 +752,7 @@ export type Database = {
           status: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after: number
@@ -782,6 +801,7 @@ export type Database = {
           region: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
